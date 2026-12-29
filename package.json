@@ -1,9 +1,6 @@
 {
   "name": "rwg",
   "private": true,
-  "scripts": {
-    "postinstall": "node -e \"fs.cpSync('node_modules/three/build/three.module.min.js', 'vendor/three.module.min.js')\""
-  },
   "dependencies": {
     "three": "0.170.0"
   }
