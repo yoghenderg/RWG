@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Revolving 3D Stage</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="viewport" aria-label="Interactive 3D revolving stage">
+    <canvas id="stage-canvas" role="img" aria-label="Tilted 3D revolving circular stage featuring six mascot pedestals"></canvas>
+
+    <!-- Fallback notice shown only if WebGL cannot initialize -->
+    <div id="webgl-fallback" class="fallback" hidden>
+      <h2>3D WebGL is unavailable</h2>
+      <p>Please open this page in a modern browser with WebGL enabled to view the interactive 3D revolving stage.</p>
+    </div>
+
+    <!-- Compact top-left title badge -->
+    <header class="hud-title">
+      <div class="title-mark" aria-hidden="true">
+        <span class="title-dot"></span>
+      </div>
+      <div>
+        <h1>Revolving Stage</h1>
+        <p>Swipe or use buttons to spin</p>
+      </div>
+    </header>
+
+    <!-- Compact top-right viewing controls -->
+    <aside class="hud-view" aria-label="Viewing angle controls">
+      <label class="tilt-control" for="tilt-slider">
+        <span>Tilt</span>
+        <input id="tilt-slider" type="range" min="14" max="54" step="1" value="27" aria-label="Stage tilt angle in degrees" />
+        <output id="tilt-value" for="tilt-slider">27&deg;</output>
+      </label>
+      <button id="reset-btn" class="icon-chip" type="button" title="Reset angle" aria-label="Reset stage angle">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span>Reset</span>
+      </button>
+    </aside>
+
+    <!-- Clean bottom spin controls (no numbers, minimal dots) -->
+    <nav class="hud-controls" aria-label="Stage rotation controls">
+      <button id="spin-left" class="spin-btn" type="button" aria-label="Spin stage left">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="M12 19l-7-7 7-7" />
+        </svg>
+        <span>Spin Left</span>
+      </button>
+
+      <div class="stage-dots" role="group" aria-label="Select featured pedestal">
+        <button class="stage-dot is-active" type="button" data-stage="0" aria-label="Show pedestal 1" aria-pressed="true"></button>
+        <button class="stage-dot" type="button" data-stage="1" aria-label="Show pedestal 2" aria-pressed="false"></button>
+        <button class="stage-dot" type="button" data-stage="2" aria-label="Show pedestal 3" aria-pressed="false"></button>
+        <button class="stage-dot" type="button" data-stage="3" aria-label="Show pedestal 4" aria-pressed="false"></button>
+        <button class="stage-dot" type="button" data-stage="4" aria-label="Show pedestal 5" aria-pressed="false"></button>
+        <button class="stage-dot" type="button" data-stage="5" aria-label="Show pedestal 6" aria-pressed="false"></button>
+      </div>
+
+      <button id="spin-right" class="spin-btn" type="button" aria-label="Spin stage right">
+        <span>Spin Right</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="M12 5l7 7-7 7" />
+        </svg>
+      </button>
+    </nav>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
